@@ -111,6 +111,16 @@ def _forecaster_slot(model: str, **kwargs: Any) -> GeneralLlm:
 # gemma-4-31b was this repo's bake-off parser winner, so re-probe it before
 # any future utility swap).
 #
+# 2026-12-08: ernie-5.5-flash-preview:free was DELISTED by OpenRouter (live
+# calls 404; no Baidu :free model remains in the models list). Re-probed
+# google/gemma-4-31b-it:free twice the same morning — route is up but
+# rate-limited upstream both times (429, "temporarily rate-limited"), so it
+# is NOT the swap: a saturated route fails the same way ernie now does.
+# nvidia/nemotron-3.5-lightning:free live-probed the same morning — answered
+# in <1s at $0 — and takes every former-ernie slot (forecaster + all utility
+# roles). Gemma stays the cross-provider candidate for a later swap once its
+# free route stops rate-limiting; re-probe before using it.
+#
 # Effort: both slots run xhigh — forecast quality is what earns prize money,
 # and on the free tier the only cost of xhigh is latency, bounded by the 480s
 # request timeout and the 600s FORECASTER_SOFT_DEADLINE. max_tokens stays at
@@ -124,7 +134,7 @@ FORECASTER_LLMS: list[GeneralLlm] = [
         reasoning={"effort": "xhigh"},
     ),
     _forecaster_slot(
-        "openrouter/baidu/ernie-5.5-flash-preview:free",
+        "openrouter/nvidia/nemotron-3.5-lightning:free",
         reasoning={"effort": "xhigh"},
     ),
 ]
@@ -161,7 +171,8 @@ FORECASTER_MODEL_NAMES: list[str] = [_forecaster_display_name(llm) for llm in FO
 # 2026-10-26: gpt-6.1-sol -> gpt-6.1-terra (half Sol's price) now that GPT-6.1 has a Terra tier; effort unchanged.
 SUMMARIZER_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
     # 2026-11-19 free-tier: gpt-6.1-terra -> ernie-5.5-flash-preview:free (no-credit account).
-    "openrouter/baidu/ernie-5.5-flash-preview:free",
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
     role="summarizer",
     reasoning={"effort": "low"},
     **{**UTILITY_MODEL_CONFIG, "allowed_tries": 1},
@@ -178,8 +189,9 @@ SUMMARIZER_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
 # Effort unchanged at low.
 PARSER_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
     # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
     # (gemma-4-31b-it:free was the bake-off winner but its free route is down as of 2026-11-19.)
-    "openrouter/baidu/ernie-5.5-flash-preview:free",
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
     role="parser",
     reasoning={"effort": "low"},
     **UTILITY_MODEL_CONFIG,
@@ -229,7 +241,8 @@ STACKER_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
 # since we're already running late on the critical path by the time this fires.
 STACKER_FALLBACK_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
     # 2026-11-19 free-tier: gpt-6.1-sol -> ernie-5.5-flash-preview:free (no-credit account).
-    "openrouter/baidu/ernie-5.5-flash-preview:free",
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
     role="stacker_fallback",
     reasoning={"effort": "xhigh"},
     **{**REASONING_MODEL_CONFIG, "allowed_tries": 1, "timeout": 300},
@@ -277,7 +290,8 @@ STACKER_FALLBACK_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
 # fail-open that loses the whole ranking, and MARKET_RANKER_WALL_TIMEOUT already bounds a runaway.
 MARKET_RANKER_LLM_CONFIG: dict = {
     # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
-    "model": "openrouter/baidu/ernie-5.5-flash-preview:free",
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
+    "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
     "role": "market_ranker",
     "temperature": None,
     "reasoning_effort": "low",
@@ -291,7 +305,8 @@ MARKET_RANKER_LLM_CONFIG: dict = {
 # tokens including reasoning. No max_tokens since 2026-09-22: MARKET_QUERY_AUTHOR_WALL_TIMEOUT bounds it.
 MARKET_QUERY_AUTHOR_LLM_CONFIG: dict = {
     # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
-    "model": "openrouter/baidu/ernie-5.5-flash-preview:free",
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
+    "model": "openrouter/nvidia/nemotron-3.5-lightning:free",
     "role": "market_query_author",
     "temperature": None,
     "reasoning_effort": "low",
@@ -316,7 +331,8 @@ MARKET_QUERY_AUTHOR_LLM_CONFIG: dict = {
 # 2026-09-29: gpt-6-sol -> gpt-6.1-sol; role settings unchanged.
 DISAGREEMENT_ANALYZER_LLM: GeneralLlm = build_llm_with_openrouter_fallback(
     # 2026-11-19 free-tier: gpt-6.1-sol -> ernie-5.5-flash-preview:free (no-credit account).
-    "openrouter/baidu/ernie-5.5-flash-preview:free",
+    # 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0).
+    "openrouter/nvidia/nemotron-3.5-lightning:free",
     role="crux_analyzer",
     reasoning={"effort": "low"},
     **{**UTILITY_MODEL_CONFIG, "allowed_tries": 1},
