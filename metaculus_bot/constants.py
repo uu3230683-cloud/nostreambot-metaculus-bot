@@ -372,7 +372,8 @@ NATIVE_SEARCH_MODEL_ENV: str = "NATIVE_SEARCH_MODEL"
 # gpt-6-sol -> gpt-6.1-sol 2026-09-29; request settings unchanged.
 # Receipt: docs/constants.md "NATIVE_SEARCH_DEFAULT_MODEL".
 # 2026-11-19 free-tier: gpt-6.1-sol -> ernie-5.5-flash-preview:free (no-credit account).
-NATIVE_SEARCH_DEFAULT_MODEL: str = "baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+NATIVE_SEARCH_DEFAULT_MODEL: str = "nvidia/nemotron-3.5-lightning:free"
 NATIVE_SEARCH_MAX_TOKENS: int = 16_000  # no temperature / top_p: temperature=None, so litellm omits it
 # The litellm per-request timeout, 240->360 on 2026-05-17. Receipt: docs/constants.md "NATIVE_SEARCH_TIMEOUT".
 NATIVE_SEARCH_TIMEOUT: int = 360
@@ -460,7 +461,8 @@ URL_CONTEXT_SIZE_GATE_TOKENS: int = 100_000
 # "Luna is dirt cheap and medium will still be fast enough" (operator). luna->GPT-6 luna 2026-09-22,
 # effort unchanged pending a decision. Receipt: docs/constants.md "PAGE_DIGEST_EXTRACTOR_MODEL".
 # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
-PAGE_DIGEST_EXTRACTOR_MODEL: str = "openrouter/baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+PAGE_DIGEST_EXTRACTOR_MODEL: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
 PAGE_DIGEST_EXTRACTOR_EFFORT: str = "medium"
 # 20 -> 30 s 2026-09-22; gpt-6-luna digests measured 1.4-4.8 s. Receipt: docs/constants.md "PAGE_DIGEST_EXTRACTOR_TIMEOUT_S".
 PAGE_DIGEST_EXTRACTOR_TIMEOUT_S: float = 30.0
@@ -551,7 +553,8 @@ GAP_FILL_ENABLED_ENV: str = "GAP_FILL_ENABLED"
 # gpt-6-sol -> gpt-6.1-sol 2026-09-29; request settings unchanged.
 # Receipt: docs/constants.md "GAP_FILL_ANALYZER_MODEL".
 # 2026-11-19 free-tier: gpt-6.1-sol -> ernie-5.5-flash-preview:free (no-credit account).
-GAP_FILL_ANALYZER_MODEL: str = "openrouter/baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+GAP_FILL_ANALYZER_MODEL: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
 # 5 -> 4 on 2026-07-20; do NOT go below 4. Receipt: docs/constants.md "GAP_FILL_MAX_GAPS".
 GAP_FILL_MAX_GAPS: int = 4
 GAP_FILL_ANALYZER_TIMEOUT: int = 120  # tight, so a hung analyzer cannot hold a research slot
@@ -562,7 +565,8 @@ GAP_FILL_MIN_RESEARCH_CHARS: int = 200  # under this every provider likely soft-
 # 2026-09-22; gpt-6-sol -> gpt-6.1-sol 2026-09-29; sol -> gpt-6.1-terra 2026-10-26.
 # Receipt: docs/constants.md "GAP_FILL_RESOLVER_MODEL".
 # 2026-11-19 free-tier: gpt-6.1-terra -> ernie-5.5-flash-preview:free (no-credit account).
-GAP_FILL_RESOLVER_MODEL: str = "baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+GAP_FILL_RESOLVER_MODEL: str = "nvidia/nemotron-3.5-lightning:free"
 GAP_FILL_RESOLVER_REASONING_EFFORT: str = "low"
 
 # --- Agentic gap-fill v2 (bounded research loop) ---
@@ -604,7 +608,8 @@ FRED_API_KEY_ENV: str = "FRED_API_KEY"
 # Capability-saturated, so the cheapest capable tier. luna->GPT-6 luna 2026-09-22.
 # Receipt: docs/constants.md "FINANCIAL_CLASSIFIER_MODEL".
 # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
-FINANCIAL_CLASSIFIER_MODEL: str = "openrouter/baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+FINANCIAL_CLASSIFIER_MODEL: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
 FINANCIAL_CLASSIFIER_TIMEOUT: int = 30
 # Never spent as a bare period="Nd". Receipt: docs/constants.md "FINANCIAL_YFINANCE_LOOKBACK_DAYS".
 FINANCIAL_YFINANCE_LOOKBACK_DAYS: int = 390
@@ -696,7 +701,8 @@ BACKTEST_OVERFETCH_RATIO: int = 3
 # Saturated backtest-only screen, cheapest capable tier. luna->GPT-6 luna 2026-09-22.
 # Receipt: docs/constants.md "LEAKAGE_DETECTOR_MODEL".
 # 2026-11-19 free-tier: gpt-6-luna -> ernie-5.5-flash-preview:free (no-credit account).
-LEAKAGE_DETECTOR_MODEL: str = "openrouter/baidu/ernie-5.5-flash-preview:free"
+# 2026-12-08: ernie delisted by OpenRouter (404 on live calls) -> nemotron-3.5-lightning:free (live-probed, <1s, $0); same swap as llm_configs.py, missed in the first pass.
+LEAKAGE_DETECTOR_MODEL: str = "openrouter/nvidia/nemotron-3.5-lightning:free"
 
 # --- Per-type stacking gates ---
 
